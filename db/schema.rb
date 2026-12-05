@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_25_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -126,6 +126,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_25_090000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.virtual "searchable", type: :tsvector, as: "(setweight(to_tsvector('simple'::regconfig, (COALESCE(title, ''::character varying))::text), 'A'::\"char\") || setweight(to_tsvector('simple'::regconfig, COALESCE(description, ''::text)), 'B'::\"char\"))", stored: true
+    t.string "api_token"
+    t.index ["api_token"], name: "index_inventories_on_api_token", unique: true
     t.index ["category_id"], name: "index_inventories_on_category_id"
     t.index ["searchable"], name: "index_inventories_on_searchable", using: :gin
     t.index ["user_id"], name: "index_inventories_on_user_id"
@@ -198,6 +200,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_25_090000) do
     t.string "uid"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "salesforce_account_id"
+    t.string "salesforce_contact_id"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["provider", "uid"], name: "index_users_on_provider_and_uid", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true

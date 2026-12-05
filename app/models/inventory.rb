@@ -60,6 +60,17 @@ class Inventory < ApplicationRecord
     end)
   end
 
+  # update_column on purpose: it doesn't touch lock_version, so an open settings form
+  # with autosave won't get a false "somebody else changed this" conflict.
+  def generate_api_token!
+    update_column(:api_token, SecureRandom.base58(32))
+  end
+
+  # Counted from the items that exist now, so deleting the last item frees its number.
+  def next_sequence_number
+    items.maximum(:sequence_number).to_i + 1
+  end
+
   def generate_custom_id(sequence)
     return sequence.to_s if custom_id_format.empty?
 

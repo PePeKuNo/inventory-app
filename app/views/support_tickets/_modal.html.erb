@@ -1,0 +1,36 @@
+<%# One modal per page; the navbar "?" icon and the footer link open it. %>
+<div class="modal fade" id="support-modal" tabindex="-1" aria-labelledby="support-modal-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <%= form_with model: SupportTicket.new, url: support_tickets_path, scope: :support_ticket, class: "modal-content" do |f| %>
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="support-modal-title"><i class="bi bi-life-preserver"></i> <%= t("support.title") %></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <%= f.hidden_field :link, value: request.original_url %>
+        <%= hidden_field_tag :inventory_id, @inventory&.id %>
+
+        <div class="mb-3">
+          <%= f.label :summary, t("support.summary"), class: "form-label" %>
+          <%= f.text_area :summary, rows: 4, class: "form-control", required: true, maxlength: 2000 %>
+        </div>
+        <div class="mb-3">
+          <%= f.label :priority, t("support.priority"), class: "form-label" %>
+          <%= f.select :priority, SupportTicket::PRIORITIES.map { |p| [ t("support.priorities.#{p.downcase}"), p ] },
+                       { selected: "Average" }, class: "form-select" %>
+        </div>
+        <dl class="small text-body-secondary mb-0">
+          <dt><%= t("support.reported_by") %></dt><dd><%= current_user.name %> (<%= current_user.email %>)</dd>
+          <% if @inventory&.persisted? %>
+            <dt><%= t("support.inventory") %></dt><dd><%= @inventory.title %></dd>
+          <% end %>
+          <dt><%= t("support.link") %></dt><dd class="text-break mb-0"><%= request.original_url %></dd>
+        </dl>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"><%= t("support.cancel") %></button>
+        <%= f.submit t("support.submit"), class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+</div>

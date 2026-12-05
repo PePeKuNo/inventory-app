@@ -23,7 +23,7 @@ class Item < ApplicationRecord
     # A new item gets the next sequence number and an ID built from the inventory's format,
     # unless the user typed their own ID.
     def assign_custom_id
-      self.sequence_number = inventory.items.maximum(:sequence_number).to_i + 1
+      self.sequence_number = inventory.next_sequence_number
       self.custom_id = inventory.generate_custom_id(sequence_number) if custom_id.blank?
     end
 

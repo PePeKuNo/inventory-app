@@ -167,3 +167,55 @@ en:
           attributes:
             base:
               field_name_missing: Every field needs a name
+  salesforce:
+    title: Add to Salesforce CRM
+    intro: These details create an Account with a linked Contact in our Salesforce CRM. Nothing is stored on this site except the record IDs.
+    contact: Contact
+    account: Account (company)
+    add: Add to CRM
+    update: Update in CRM
+    in_crm: In CRM
+    submit: Send to Salesforce
+    synced: Saved to Salesforce.
+    failed: "Salesforce error: %{error}"
+  api:
+    title: API access
+    hint: External apps (e.g. Odoo) can read this inventory's fields and aggregated values with this token. Anyone with the token can read them, so keep it secret.
+    token: Token
+    generate: Generate API token
+    regenerate: Generate new token
+    regenerate_confirm: The old token will stop working. Continue?
+    generated: New API token generated.
+  support:
+    help: Help
+    create: Create support ticket
+    title: Support ticket
+    summary: What happened?
+    priority: Priority
+    priorities:
+      high: High
+      average: Average
+      low: Low
+    reported_by: Reported by
+    inventory: Inventory
+    link: Page
+    cancel: Cancel
+    submit: Send ticket
+    sent: Ticket sent. Admins will get a notification.
+    failed: Couldn't send the ticket right now. Please try again later.
+  activemodel:
+    attributes:
+      salesforce_profile:
+        first_name: First name
+        last_name: Last name
+        email: Email
+        phone: Phone
+        job_title: Job title
+        company: Company
+        industry: Industry
+        website: Website
+        city: City
+        country: Country
+      support_ticket:
+        summary: Summary
+        priority: Priority

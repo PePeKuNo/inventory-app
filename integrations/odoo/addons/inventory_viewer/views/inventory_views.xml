@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="inventory_import_view_list" model="ir.ui.view">
+        <field name="name">inventory.import.list</field>
+        <field name="model">inventory.import</field>
+        <field name="arch" type="xml">
+            <list string="Imported inventories">
+                <field name="name"/>
+                <field name="category"/>
+                <field name="items_count"/>
+                <field name="field_count"/>
+                <field name="imported_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="inventory_import_view_form" model="ir.ui.view">
+        <field name="name">inventory.import.form</field>
+        <field name="model">inventory.import</field>
+        <field name="arch" type="xml">
+            <form string="Inventory">
+                <header>
+                    <button name="action_import" type="object" string="Import from Inventory app" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Paste the API token below and press Import"/></h1>
+                    </div>
+                    <group>
+                        <group string="Inventory">
+                            <field name="category"/>
+                            <field name="items_count"/>
+                            <field name="source_url" widget="url"/>
+                            <field name="source_updated_at"/>
+                            <field name="imported_at"/>
+                        </group>
+                        <group string="Connection">
+                            <field name="api_url"/>
+                            <field name="api_token" password="True"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Fields and aggregated values" name="fields">
+                            <field name="field_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="field_type"/>
+                                    <field name="summary"/>
+                                </list>
+                                <form string="Field">
+                                    <group>
+                                        <field name="name"/>
+                                        <field name="field_type"/>
+                                        <field name="description"/>
+                                    </group>
+                                    <group string="Numbers" invisible="field_type != 'int'">
+                                        <field name="min_value"/>
+                                        <field name="max_value"/>
+                                        <field name="avg_value"/>
+                                    </group>
+                                    <group string="Checkbox" invisible="field_type != 'bool'">
+                                        <field name="true_count"/>
+                                        <field name="false_count"/>
+                                    </group>
+                                    <group string="Most popular values" invisible="field_type in ('int', 'bool')">
+                                        <field name="top_values" nolabel="1" colspan="2"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="inventory_import_action" model="ir.actions.act_window">
+        <field name="name">Imported inventories</field>
+        <field name="res_model">inventory.import</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Import your first inventory</p>
+            <p>In the Inventory app open an inventory, go to Settings → API access, generate a token and paste it here.</p>
+        </field>
+    </record>
+
+    <menuitem id="inventory_viewer_menu_root" name="Inventory Viewer" sequence="20"/>
+    <menuitem id="inventory_viewer_menu_imports" name="Inventories" parent="inventory_viewer_menu_root"
+              action="inventory_import_action" sequence="10"/>
+</odoo>

@@ -167,3 +167,55 @@ uk:
           attributes:
             base:
               field_name_missing: Кожне поле повинне мати назву
+  salesforce:
+    title: Додати в Salesforce CRM
+    intro: Ці дані створять Account із пов'язаним Contact у нашій Salesforce CRM. На сайті зберігаються лише ідентифікатори записів.
+    contact: Контакт
+    account: Акаунт (компанія)
+    add: Додати в CRM
+    update: Оновити в CRM
+    in_crm: У CRM
+    submit: Надіслати в Salesforce
+    synced: Збережено в Salesforce.
+    failed: "Помилка Salesforce: %{error}"
+  api:
+    title: Доступ через API
+    hint: Зовнішні застосунки (наприклад, Odoo) можуть читати поля та агреговані значення цього інвентаря за цим токеном. Будь-хто з токеном може їх прочитати, тож тримайте його в секреті.
+    token: Токен
+    generate: Згенерувати API-токен
+    regenerate: Згенерувати новий токен
+    regenerate_confirm: Старий токен перестане працювати. Продовжити?
+    generated: Новий API-токен згенеровано.
+  support:
+    help: Допомога
+    create: Створити звернення в підтримку
+    title: Звернення в підтримку
+    summary: Що сталося?
+    priority: Пріоритет
+    priorities:
+      high: Високий
+      average: Середній
+      low: Низький
+    reported_by: Автор
+    inventory: Інвентар
+    link: Сторінка
+    cancel: Скасувати
+    submit: Надіслати
+    sent: Звернення надіслано. Адміністратори отримають сповіщення.
+    failed: Не вдалося надіслати звернення. Спробуйте пізніше.
+  activemodel:
+    attributes:
+      salesforce_profile:
+        first_name: Ім'я
+        last_name: Прізвище
+        email: Email
+        phone: Телефон
+        job_title: Посада
+        company: Компанія
+        industry: Галузь
+        website: Сайт
+        city: Місто
+        country: Країна
+      support_ticket:
+        summary: Опис
+        priority: Пріоритет

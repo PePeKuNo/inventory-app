@@ -28,6 +28,12 @@
           <% end %>
         </li>
 
+        <li class="nav-item">
+          <%= link_to (user_signed_in? ? "#" : new_user_session_path), class: "nav-link", title: t("support.help"),
+                      data: (user_signed_in? ? { bs_toggle: "modal", bs_target: "#support-modal" } : {}) do %>
+            <i class="bi bi-question-circle"></i><span class="d-lg-none"> <%= t("support.help") %></span>
+          <% end %>
+        </li>
         <% if user_signed_in? %>
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="bi bi-person-circle"></i> <%= current_user.name %></a>

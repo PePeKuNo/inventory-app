@@ -4,7 +4,7 @@ class InventoriesController < ApplicationController
 
   before_action :authenticate_user!, except: :show
   before_action :set_inventory, except: %i[new create bulk_destroy]
-  before_action :require_editor, only: %i[update destroy custom_id_preview]
+  before_action :require_editor, only: %i[update destroy custom_id_preview api_token]
 
   def show
     @tabs = @inventory.editable_by?(current_user) ? OWNER_TABS : PUBLIC_TABS
@@ -61,8 +61,13 @@ class InventoriesController < ApplicationController
   def custom_id_preview
     elements = params.fetch(:inventory, {}).permit(custom_id_format: %i[type format])[:custom_id_format]
     draft = Inventory.new(custom_id_format: elements || [])
-    next_sequence = @inventory.items.maximum(:sequence_number).to_i + 1
-    render plain: draft.generate_custom_id(next_sequence)
+    render plain: draft.generate_custom_id(@inventory.next_sequence_number)
+  end
+
+  # A new token replaces the old one, so a leaked token can be revoked this way.
+  def api_token
+    @inventory.generate_api_token!
+    redirect_to inventory_path(@inventory, tab: "settings", anchor: "api"), notice: t("api.generated")
   end
 
   private

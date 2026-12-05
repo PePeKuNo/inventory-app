@@ -42,6 +42,25 @@
 <% end %>
 
 <hr>
+<section id="api" class="col-lg-8 mb-4">
+  <h2 class="h6"><i class="bi bi-plug"></i> <%= t("api.title") %></h2>
+  <p class="small text-body-secondary mb-2"><%= t("api.hint") %></p>
+  <% if inventory.api_token %>
+    <div class="input-group input-group-sm mb-2">
+      <span class="input-group-text"><%= t("api.token") %></span>
+      <input type="text" class="form-control font-monospace" value="<%= inventory.api_token %>" readonly onclick="this.select()">
+    </div>
+    <div class="small font-monospace text-body-secondary mb-2 text-break">
+      curl -H "Authorization: Bearer <%= inventory.api_token %>" <%= api_inventory_url %>
+    </div>
+  <% end %>
+  <%= button_to api_token_inventory_path(inventory), class: "btn btn-outline-secondary btn-sm",
+        form: { data: (inventory.api_token ? { turbo_confirm: t("api.regenerate_confirm") } : {}) } do %>
+    <i class="bi bi-key"></i> <%= t(inventory.api_token ? "api.regenerate" : "api.generate") %>
+  <% end %>
+</section>
+
+<hr>
 <%= button_to inventory_path(inventory), method: :delete, class: "btn btn-outline-danger btn-sm",
       form: { data: { turbo_confirm: t("actions.confirm") } } do %>
   <i class="bi bi-trash"></i> <%= t("inventory.delete") %>
