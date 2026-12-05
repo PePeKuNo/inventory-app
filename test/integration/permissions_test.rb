@@ -78,6 +78,16 @@ class PermissionsTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_user_session_path
   end
 
+  # The autocomplete returns names and emails, so it must not be open to guests.
+  test "user autocomplete requires sign in" do
+    get users_path(format: :json), params: { q: "" }
+    assert_response :unauthorized
+
+    sign_in users(:owner)
+    get users_path(format: :json), params: { q: "" }
+    assert_response :success
+  end
+
   test "privacy policy page is public" do
     get privacy_path
     assert_response :success

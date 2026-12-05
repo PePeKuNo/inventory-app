@@ -1,4 +1,7 @@
 class UsersController < ApplicationController
+  # Profiles are public, but the autocomplete exposes emails, so only signed-in users get it.
+  before_action :authenticate_user!, only: :index
+
   # JSON autocomplete for the "Access" tab: matches by name or email prefix.
   def index
     users = User.matching(params[:q]).order(:name).limit(10)
